@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>YouTube Tages-Timer</title>
+    <style>
+      body {
+        width: 280px;
+        margin: 0;
+        padding: 16px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: #0f0f0f;
+        color: #f1f1f1;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0 0 12px;
+        font-size: 12px;
+        opacity: 0.7;
+      }
+      .time {
+        font-size: 28px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.02em;
+        margin-bottom: 6px;
+      }
+      .avg {
+        font-size: 12px;
+        margin-bottom: 12px;
+        color: #3ea6ff;
+      }
+      .list {
+        list-style: none;
+        margin: 0 0 14px;
+        padding: 0;
+        max-height: 220px;
+        overflow-y: auto;
+        border: 1px solid #272727;
+        border-radius: 8px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 10px;
+        font-size: 12px;
+        border-bottom: 1px solid #272727;
+      }
+      .row:last-child {
+        border-bottom: none;
+      }
+      .row.is-today {
+        background: rgba(62, 166, 255, 0.12);
+      }
+      .value {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+      button {
+        width: 100%;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 12px;
+        background: #272727;
+        color: #f1f1f1;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #3f3f3f;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>YouTube heute</h1>
+    <p>Klick auf den Timer auf YouTube öffnet die Statistik.</p>
+    <div class="time" id="time">00:00:00</div>
+    <div class="avg" id="avg">Ø 00:00:00 (10 Tage)</div>
+    <ul class="list" id="days"></ul>
+    <button id="reset" type="button">Heute zurücksetzen</button>
+    <script src="popup.js"></script>
+  </body>
+</html>

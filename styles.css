@@ -1,0 +1,144 @@
+.yt-daily-timer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 12px;
+  padding: 6px 10px 6px 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  flex-shrink: 0;
+  cursor: pointer;
+  appearance: none;
+}
+
+.yt-daily-timer:hover,
+.yt-daily-timer.is-open {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+html:not([dark]) .yt-daily-timer {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #0f0f0f;
+}
+
+html:not([dark]) .yt-daily-timer:hover,
+html:not([dark]) .yt-daily-timer.is-open {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.yt-daily-timer__label {
+  opacity: 0.7;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.yt-daily-timer__time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 64px;
+}
+
+.yt-daily-timer__chevron {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  opacity: 0.65;
+}
+
+.yt-daily-timer.is-open .yt-daily-timer__chevron {
+  transform: rotate(180deg);
+}
+
+.yt-daily-timer-dropdown {
+  position: fixed;
+  z-index: 10000;
+  box-sizing: border-box;
+  padding: 10px 0 8px;
+  border-radius: 12px;
+  background: #212121;
+  color: #f1f1f1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 13px;
+}
+
+html:not([dark]) .yt-daily-timer-dropdown {
+  background: #fff;
+  color: #0f0f0f;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+
+.yt-daily-timer-dropdown__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 14px 10px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html:not([dark]) .yt-daily-timer-dropdown__header {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+.yt-daily-timer-dropdown__avg {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #3ea6ff;
+}
+
+html:not([dark]) .yt-daily-timer-dropdown__avg {
+  color: #065fd4;
+}
+
+.yt-daily-timer-dropdown__list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.yt-daily-timer-dropdown__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 14px;
+}
+
+.yt-daily-timer-dropdown__row.is-today {
+  background: rgba(62, 166, 255, 0.12);
+}
+
+html:not([dark]) .yt-daily-timer-dropdown__row.is-today {
+  background: rgba(6, 95, 212, 0.08);
+}
+
+.yt-daily-timer-dropdown__day {
+  opacity: 0.85;
+}
+
+.yt-daily-timer-dropdown__value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.yt-daily-timer-dropdown__empty {
+  padding: 12px 14px;
+  opacity: 0.7;
+}
